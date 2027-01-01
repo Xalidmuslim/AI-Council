@@ -21,6 +21,22 @@ class CloudAgentTests(unittest.TestCase):
                 with self.subTest(path=path), self.assertRaises(ValueError):
                     load_source(path, root)
 
+    def test_reject_escape_from_allowed_folder_and_symlink(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            allowed = root / "agent_inputs"
+            allowed.mkdir()
+            (root / "private").mkdir()
+            (root / "private" / "secret.txt").write_text("private", encoding="utf-8")
+            (allowed / "ok.txt").write_text("allowed", encoding="utf-8")
+            (allowed / "link.txt").symlink_to(root / "private" / "secret.txt")
+            (allowed / "nested").symlink_to(root / "private", target_is_directory=True)
+            self.assertEqual(load_source("agent_inputs/ok.txt", root), "allowed")
+            for path in ("agent_inputs/../private/secret.txt",
+                         "agent_inputs/link.txt", "agent_inputs/nested/secret.txt"):
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    load_source(path, root)
+
     def test_owner_only_queue(self):
         issues = [
             {"number": 2, "title": "[AGENT:pending] attack", "user": {"login": "other"}},

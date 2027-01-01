@@ -37,11 +37,14 @@ def parse_task(body):
 
 def load_source(path, root=ROOT):
     p = Path(path)
-    if p.is_absolute() or not p.parts or p.parts[0] not in FOLDERS or p.suffix not in SUFFIXES:
+    if (p.is_absolute() or len(p.parts) < 2 or p.parts[0] not in FOLDERS
+            or ".." in p.parts or p.suffix not in SUFFIXES):
         raise ValueError("Source path is not permitted")
     root = root.resolve()
+    allowed_root = root / p.parts[0]
     target = (root / p).resolve()
-    if not target.is_relative_to(root) or not target.is_file():
+    if (not target.is_relative_to(allowed_root) or target.suffix not in SUFFIXES
+            or not target.is_file()):
         raise ValueError("Missing or unsafe source")
     if target.stat().st_size > MAX_CHARS * 4:
         raise ValueError("Source too large")
