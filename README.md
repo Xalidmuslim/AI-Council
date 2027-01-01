@@ -46,7 +46,7 @@ For a real maintenance task, record the target repo, exact source commit, permit
 
 ## Licensing and status
 
-The imported Replica Skill material retains its MIT license and original attribution in [LICENSE-REPLICA-SKILL](LICENSE-REPLICA-SKILL) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The license scope for original AI-Council additions is pending maintainer confirmation. Do not assume the entire repository is MIT-licensed.
+Original AI-Council contributions are licensed under the [MIT License](LICENSE). Imported Replica Skill material retains its own MIT license and original attribution in [LICENSE-REPLICA-SKILL](LICENSE-REPLICA-SKILL) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Retain the applicable copyright and permission notices when redistributing either component. Third-party dependencies retain their respective licenses.
 
 No stable release is claimed. See the [release checklist](docs/RELEASE_READINESS.md) for the current gate.
 
@@ -77,6 +77,8 @@ python3 -m unittest discover -s tests -v
 Результаты CI проверяют инструкции/утилиты. Они не доказывают производительность реального Android-приложения.
 
 ## Лицензия и источник
+
+Собственные разработки AI-Council распространяются под [лицензией MIT](LICENSE). Лицензии сторонних компонентов и уведомления об авторстве сохраняются отдельно.
 
 Набор адаптирован из [Jakeschincariol/replica-skill](https://github.com/Jakeschincariol/replica-skill), коммит `77c9436fb3d18c3d58169efb8caf4fe906b0dc51`, лицензия MIT. См. `THIRD_PARTY_NOTICES.md` и `LICENSE-REPLICA-SKILL`.
 

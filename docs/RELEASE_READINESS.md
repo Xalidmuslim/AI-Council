@@ -4,7 +4,7 @@ The first public release should be a preview (for example v0.1.0), not a claim o
 
 ## Required gates
 
-- [ ] Confirm the license for original AI-Council additions; retain the Replica Skill MIT notices.
+- [x] Maintainer confirmed MIT licensing of original AI-Council additions; license and Replica Skill notices are included in this draft PR. Verify both are retained in the final release.
 - [ ] Verify the chosen commit with the complete Python suite and the documented dependency ranges.
 - [ ] Review open draft PRs against their exact head SHA and dependency order; integrate only approved changes.
 - [ ] Verify the cloud input boundary and retry semantics offline; leave paid features disabled by default.
