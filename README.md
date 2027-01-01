@@ -12,8 +12,12 @@ AI-Council is an experimental engineering toolkit for maintaining Android and Fl
 | Reference QA CLI | Compare same-size PNG screenshots against approved references; produce JSON, overlay and diff | Does not capture screenshots or run an Android app |
 | Programmer, arabist and tester profiles | Define explicit handoff and review responsibilities | Profiles do not create independent processes |
 | Review-only cloud pilot | Process owner-authored issues and produce drafts with human review | Disabled by default; enabling it incurs separate API usage |
+| Repository intake | Read metadata and pin a public source revision | Allowlisted pilot repository only |
+| Flutter quality pilot | Source inventory, Arabic JSON structure and real Flutter CI | Fixed public revision; not linguistic review or a device test |
+| PR evidence gate | Inspect changed paths and exact-head CI evidence | Fixed draft PR pilot; no code approval |
+| Codex handoff | Generate separate programmer and reviewer task prompts locally | Fixed public pilot; owner starts separate Codex tasks |
 
-The tool is under development. It does not automatically ship APKs, measure device FPS, launch Codex tasks or merge code. Experimental pull requests are not available in the default branch until reviewed and merged.
+The tool is under development. It does not automatically ship APKs, measure device FPS, launch Codex tasks or merge code. This release candidate integrates the reviewed experimental pilots in a separate branch; the paid coding executor is excluded. It is not a stable release.
 
 ## Quick start (local, no API key)
 
@@ -43,6 +47,18 @@ Inspect `report.json`, `summary.md`, `diff.png` and `overlay.png`. Exit code 0 m
 Open this repository in a host that supports project-local agent skills. Read [AGENTS.md](AGENTS.md), then copy only the needed instructions and skills to the authorized target repository, retaining third-party license notices. Codex and Claude Code use separate skill directories. Always read the target project's own instructions before changing code.
 
 For a real maintenance task, record the target repo, exact source commit, permitted paths, actual test commands and results. Submit a draft PR for human review. See the [Android playbook](ANDROID_PLAYBOOK.md) and [agent protocol](docs/AGENT_PROTOCOL.md).
+
+### Try the API-free Codex handoff (experimental)
+
+Run from the repository root:
+
+```bash
+python3 tools/codex_handoff.py --task agent_inputs/codex_cloud_pilot_48.json --out handoff_reports/codex
+```
+
+The generated contract and two Markdown prompts are reproducible without a model key. They are restricted to the approved public Flutter pilot. No agent starts, GitHub changes, or Flutter tests occur until the owner runs the separately authorized tasks. See [handoff instructions](docs/CODEX_NO_API_WORKFLOW.md).
+
+The [repository intake](docs/PUBLIC_REPO_INTAKE.md), [pinned Flutter checks](docs/THREE_ROLE_PILOT.md), and [read-only PR evidence gate](docs/PR_EVIDENCE_GATE.md) are narrow pilots, not general support for arbitrary repositories. Their target and exact commit must be verified before running. 
 
 ## Licensing and status
 
@@ -104,3 +120,20 @@ python3 -m unittest discover -s tests -v
 Пилот формирует черновики и независимую проверку, не изменяет код и
 не расходует API без явного включения. Полный автономный выпуск APK,
 массовые переводы и генерация изображений пока не подключены.
+
+## Codex Cloud без отдельного API — новая схема
+
+Добавлен [порядок работы Codex + GitHub Actions](docs/CODEX_NO_API_WORKFLOW.md):
+первый агент разрабатывает в разрешённом репозитории, GitHub Actions
+выполняет настоящие тесты, отдельная задача Codex проверяет diff и логи,
+владелец решает вопрос слияния.
+
+Проверяемый генератор инструкций:
+`python3 tools/codex_handoff.py` для публичной Issue №48 в
+`Arabic-Academy-Flutter`. Он создаёт задания
+`programmer.md` / `reviewer.md`, не расходует API и не запускает модели.
+
+**Ограничение:** Codex Cloud нужно отдельно подключить к GitHub в аккаунте;
+одни инструкции `AGENTS.md` не запускают модели автоматически. Без
+фактических двух задач Codex и результата CI нельзя утверждать, что
+самостоятельный программист и проверяющий уже отработали.

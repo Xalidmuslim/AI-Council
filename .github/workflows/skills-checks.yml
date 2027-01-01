@@ -2,11 +2,13 @@ name: AI-Council skills verification
 
 on:
   push:
-    branches: [main, 'feature/**']
+    branches: [main, 'feature/**', 'release/**']
     paths:
       - '.agents/**'
       - '.claude/**'
       - 'tests/**'
+      - 'tools/**'
+      - 'requirements-visual-qa.txt'
       - 'ANDROID_PLAYBOOK.md'
       - 'AGENTS.md'
       - 'CLAUDE.md'
